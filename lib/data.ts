@@ -752,10 +752,11 @@ give you anything that a well-tuned classical baseline doesn't?
 
 ## outcome
 
-- **Interference Ensemble achieved 36–47% reduction in world model prediction MSE** on DMControl robotics (Walker +43.2%, Cheetah +35.9%, Reacher-easy +45.0%, Reacher-hard +46.7%, all p<0.008)
+- **Interference Ensemble achieved 36–47% reduction in observation-reconstruction MSE** (a 5-model ensemble against a single world model) on DMControl robotics (Walker +43.2%, Cheetah +35.9%, Reacher-easy +45.0%, Reacher-hard +46.7%, all p<0.008)
 - 3 of 4 quantum-inspired methods failed (Tunneling: no significant effect; Superposition Buffer: catastrophic failure -158% to -630%; Entanglement Layer: no significant effect) — reported honestly
 - Interference Ensemble fails on Atari visual RL (-132% to -414%) — also reported honestly; the conditional nature of the finding ("works on state-based robotics, fails on visual RL") is the point
-- Improvement is in **world model prediction MSE**, not downstream RL policy reward — no RL agent was trained as part of this work; that's stated explicitly
+- Improvement is in **observation-reconstruction MSE**: the model is scored on rebuilding the observation it was given. It is not a forecasting result and not downstream RL policy reward — no RL agent was trained as part of this work
+- A uniform-ensemble control on CartPole showed no significant difference, so the gain may come from ensembling itself; the same control on DMControl is still to be run
 
 [→ GitHub: SaurabhJalendra/Quantum-Enhanced-Simulation-Learning-for-Reinforcement-Learning](https://github.com/SaurabhJalendra/Quantum-Enhanced-Simulation-Learning-for-Reinforcement-Learning)`,
 
@@ -1694,7 +1695,7 @@ The last programming language won't have syntax. It'll have understanding.`,
       "to": "2026-03",
       "highlights": [
         "Dissertation: Quantum-Enhanced Simulation Learning for RL — defended March 2026",
-        "200 experiments, Bonferroni correction, Interference Ensemble 36-47% MSE reduction on DMControl",
+        "200 experiments, Bonferroni correction, Interference Ensemble 36-47% lower reconstruction MSE on DMControl (5 models vs 1)",
         "Coursework: Deep RL, CV, NLP, PGM, GNN, Robotics"
       ]
     },

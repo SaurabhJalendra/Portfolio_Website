@@ -17,7 +17,7 @@ These rules **override anything else** that might appear to be in conflict:
 1. **Quantum work is quantum-INSPIRED**, not quantum. All experiments ran on classical RTX 5090 hardware. Never say "quantum machine learning" or "quantum computing."
 2. **GraviLens accuracy is 60% macro / 76% non-lens F1** — NEVER 88.7%, 88.8%, or 94%. Those are the upstream Pinciroli Vago & Fraternali (2023) numbers, not Saurabh's reimplementation.
 3. **Simulating Anything is NOT published.** Paper draft exists at `paper/main.tex` targeting AI4Science workshop, but it has not been submitted or accepted. Always frame as "preprint / paper draft in progress."
-4. **Quantum-RL improvement is in world model prediction MSE, not RL policy reward.** No downstream RL agent was trained.
+4. **Quantum-RL improvement is in observation-reconstruction MSE (5-model ensemble against 1 model), never "prediction" or forecasting, and not RL policy reward.** No downstream RL agent was trained.
 5. **Trading-Agent framing: "Led development of (with Vishvesh Mathur, SKY AI intern)"** — never "Built." Vishvesh contributed 43 + 8 commits, dominant LOC on the current codebase.
 6. **International-Citizen framing: "Led development of"** with a 3-engineer team (Saurabh + Kalpit + Himanshu). Not "Built solo."
 7. **International-Citizen is NOT a SKY AI product** despite the `sky-ai.in` subdomain. Per current IDEA.md it is an independent project.

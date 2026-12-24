@@ -32,17 +32,17 @@ CartPole-v1, Pendulum-v1 (simple) · Walker-walk, Cheetah-run, Reacher-easy, Rea
 
 | Method | Result | Honesty flag |
 |---|---|---|
-| **Interference Ensemble** | **36–47% MSE reduction on DMControl robotics** (Walker +43.2%, Cheetah +35.9%, Reacher-easy +45.0%, Reacher-hard +46.7%, all p<0.008) | Conditional: works only on state-based 6–24D continuous control. **Fails catastrophically on Atari** (−132% on Pong, −414% on Breakout). No effect on CartPole / Pendulum. |
+| **Interference Ensemble** | **36–47% lower observation-reconstruction MSE on DMControl robotics, 5 models against 1** (Walker +43.2%, Cheetah +35.9%, Reacher-easy +45.0%, Reacher-hard +46.7%, all p<0.008) | Conditional: works only on state-based 6–24D continuous control. **Fails catastrophically on Atari** (−132% on Pong, −414% on Breakout). No effect on CartPole / Pendulum. |
 | Quantum Tunneling | No significant effect | Null result |
 | Superposition Buffer | **Catastrophic failure: −158% to −630% MSE** | Reported on the README front page |
 | Entanglement Layer | No significant effect | Had a softmax bug making it a no-op (disclosed) |
 
 ## Disclosed caveats (all of them)
-1. The 36–47% improvement is in **world model prediction MSE** — not in downstream RL policy reward. No RL agent was trained as part of the dissertation.
+1. The 36–47% improvement is in **observation-reconstruction MSE**: the model sees an observation and is scored on rebuilding it. It is not a forecasting result and not downstream RL policy reward. It compares a 5-model ensemble with a single model. No RL agent was trained as part of the dissertation.
 2. 3 of 4 quantum methods failed; only Interference Ensemble worked, only on state-based tasks.
 3. The IE reward-prediction code had a known omission in `compute_ensemble_loss`. Fixed post-defense.
 4. The baseline had LR scheduling + weight decay that the quantum variants lacked — this makes the IE result **more conservative**, not less.
-5. **Uniform ensemble ablation on CartPole** added post-defense to control for "is this just ensembling, not quantum-inspired?" This is the methodologically right move.
+5. **Uniform ensemble ablation on CartPole** added post-defense to control for "is this just ensembling, not quantum-inspired?" It showed no significant difference, so the gain may come from ensembling itself. The same control has not been run on the DMControl tasks.
 6. Cohen's d on IE positive results: 2.4–3.2 — large effect size on the subset where it works.
 
 ## Why this work matters for frontier-lab interviews
